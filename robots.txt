@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://carmelobellavia.it/sitemap.xml
