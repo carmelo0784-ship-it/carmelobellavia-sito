@@ -406,4 +406,24 @@
     if (carVis && !reduce) { if (!drag) { vel += (0.22 - vel) * 0.03; angle += vel; } ring.style.transform = 'rotateX(-8deg) rotateY(' + angle + 'deg)'; }
   }
   setMood(0); renderStage(); renderPanel(); requestAnimationFrame(loop);
+  /* ---------- RECENSIONI ---------- */
+  (function () {
+    var track = $('#revTrack'), prev = $('#revPrev'), next = $('#revNext');
+    if (!track || !prev || !next) return;
+    function step() { var c = track.querySelector('.rev'); return c ? c.getBoundingClientRect().width + 16 : 320; }
+    function upd() {
+      prev.disabled = track.scrollLeft < 8;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+    }
+    prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+    track.addEventListener('scroll', upd, { passive: true });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
+    });
+    window.addEventListener('resize', upd);
+    upd();
+  })();
+
 })();
